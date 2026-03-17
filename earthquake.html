@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>지진 시뮬레이션</title>
+<style>
+  body { text-align: center; font-family: Arial; }
+  .map { display: flex; justify-content: center; margin-top: 20px; }
+  .region {
+    width: 100px; height: 100px;
+    margin: 10px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid black;
+  }
+  #A { background: lightblue; }
+  #B { background: lightgreen; }
+  #C { background: orange; }
+</style>
+</head>
+
+<body>
+
+<h2>지진 시뮬레이션 시스템</h2>
+<p id="result">지진 대기 중...</p>
+
+<div class="map">
+  <div class="region" id="A">A</div>
+  <div class="region" id="B">B</div>
+  <div class="region" id="C">C</div>
+</div>
+
+<br>
+
+<button onclick="simulate(2,0,0,'단층 변위 증가')">단층 변위 증가</button>
+<button onclick="simulate(0,2,0,'지각 압력 상승')">지각 압력 상승</button>
+<button onclick="simulate(0,0,3,'판 경계 충돌')">판 경계 충돌</button>
+
+<script>
+function simulate(a,b,c,name){
+  document.getElementById("result").innerText = name + " 발생 중...";
+
+  setTimeout(()=>{
+    let magnitude = a*2 + b*2.5 + c*1.5 + Math.random()*2;
+    let regions = ["A","B","C"];
+    let r = regions[Math.floor(Math.random()*3)];
+
+    let text = r + " 지역 지진 규모: " + magnitude.toFixed(2);
+
+    document.querySelectorAll(".region").forEach(e=>{
+      e.style.background = "";
+    });
+
+    if(magnitude >= 4.5){
+      text += "\n⚠️ 경고: 강한 지진 발생 예상!";
+      document.getElementById(r).style.background = "red";
+    } else {
+      document.getElementById(r).style.background = "yellow";
+    }
+
+    document.getElementById("result").innerText = text;
+  },1000);
+}
+</script>
+
+</body>
+</html>
